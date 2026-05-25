@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BtoB SaaS LP制作・運用改善提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #3730A3;
+    --indigo-mid: #4338CA;
+    --indigo-light: #6366F1;
+    --indigo-pale: #EEF2FF;
+    --cyan: #0891B2;
+    --cyan-pale: #ECFEFF;
+    --white: #FFFFFF;
+    --bg: #F8FAFC;
+    --text: #0F172A;
+    --text-mid: #475569;
+    --text-light: #94A3B8;
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+    --green: #059669;
+    --amber: #D97706;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; font-size:15px; -webkit-text-size-adjust:100%; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,255,255,0.97); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px; height:56px;
+    box-shadow:0 1px 12px rgba(15,23,42,0.06);
+  }
+  .nav-logo { display:flex; align-items:center; gap:8px; min-width:0; }
+  .nav-mark { width:28px; height:28px; background:var(--indigo); border-radius:6px; display:flex; align-items:center; justify-content:center; color:white; font-size:13px; font-weight:700; flex-shrink:0; }
+  .nav-text { font-size:12px; color:var(--text-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav-badge { font-size:10px; color:var(--indigo); border:1px solid var(--indigo); padding:3px 10px; border-radius:4px; white-space:nowrap; flex-shrink:0; }
+
+  .hero {
+    background:linear-gradient(135deg,#1E1B4B 0%,#312E81 60%,#1E3A5F 100%);
+    padding:88px 20px 64px; position:relative; overflow:hidden;
+    border-bottom:1px solid rgba(99,102,241,0.3);
+  }
+  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 80% 30%,rgba(99,102,241,0.2) 0%,transparent 60%); pointer-events:none; }
+  .hero::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
+  .hero-inner { position:relative; z-index:1; max-width:1060px; margin:0 auto; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.4); color:#A5B4FC; font-size:11px; letter-spacing:0.1em; padding:5px 14px; border-radius:4px; margin-bottom:20px; }
+  .hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,5vw,40px); font-weight:500; line-height:1.5; color:white; margin-bottom:16px; }
+  .hero-title em { font-style:normal; color:#A5B4FC; }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.65); line-height:2; max-width:560px; margin-bottom:28px; }
+  .hero-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  .hero-tag { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); font-size:11px; padding:5px 12px; border-radius:4px; color:rgba(255,255,255,0.7); }
+  .hero-cta { display:inline-block; background:var(--indigo-light); color:white; padding:13px 30px; border-radius:6px; font-size:14px; font-weight:700; text-decoration:none; box-shadow:0 4px 20px rgba(99,102,241,0.4); }
+
+  section { padding:64px 0; }
+  .container { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .sec-label { font-size:10px; letter-spacing:0.3em; color:var(--indigo-light); text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .sec-label::before { content:''; width:16px; height:1px; background:var(--indigo-light); }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,4vw,30px); font-weight:500; color:var(--text); margin-bottom:12px; line-height:1.5; }
+  .sec-title em { font-style:normal; color:var(--indigo); }
+  .sec-desc { font-size:14px; color:var(--text-mid); line-height:2; max-width:640px; }
+
+  /* KNOWHOW */
+  .knowhow-section { background:white; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); }
+  .knowhow-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:40px; }
+  @media(min-width:640px){ .knowhow-grid { grid-template-columns:1fr 1fr; gap:20px; } }
+  @media(min-width:1024px){ .knowhow-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .knowhow-card { background:var(--indigo-pale); border:1px solid rgba(99,102,241,0.15); border-radius:10px; padding:24px; border-top:3px solid var(--indigo-light); }
+  .knowhow-num { font-size:11px; letter-spacing:0.15em; color:var(--indigo-light); margin-bottom:8px; font-weight:700; }
+  .knowhow-title { font-size:15px; font-weight:700; color:var(--text); margin-bottom:8px; line-height:1.5; }
+  .knowhow-body { font-size:13px; color:var(--text-mid); line-height:2; }
+  .knowhow-example { margin-top:10px; background:white; border-radius:6px; padding:10px 14px; font-size:12px; color:var(--indigo); line-height:1.9; border:1px solid rgba(99,102,241,0.2); }
+
+  /* MOCK */
+  .mock-section { background:var(--bg); }
+  .mock-browser { margin-top:40px; border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:0 16px 60px rgba(15,23,42,0.08); }
+  .browser-bar { background:#E8E8E4; padding:10px 14px; display:flex; align-items:center; gap:7px; border-bottom:1px solid var(--border); }
+  .b-dot { width:10px; height:10px; border-radius:50%; }
+  .b-url { flex:1; background:white; border-radius:10px; padding:4px 12px; font-size:11px; color:#999; margin:0 10px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  .mock-nav { background:white; padding:0 32px; display:flex; align-items:center; height:56px; border-bottom:1px solid var(--border-light); gap:20px; overflow:hidden; }
+  .mock-logo { display:flex; align-items:center; gap:8px; margin-right:auto; }
+  .mock-logo-mark { width:28px; height:28px; background:var(--indigo); border-radius:6px; display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:700; }
+  .mock-logo-name { font-size:14px; font-weight:700; color:var(--text); white-space:nowrap; }
+  .mock-nav-link { font-size:12px; color:var(--text-mid); white-space:nowrap; }
+  .mock-nav-demo { background:var(--indigo); color:white; padding:8px 18px; border-radius:6px; font-size:12px; font-weight:700; white-space:nowrap; }
+
+  .mock-fv { background:linear-gradient(135deg,#1E1B4B 0%,#312E81 100%); padding:48px 32px; position:relative; overflow:hidden; }
+  .mock-fv::before { content:''; position:absolute; right:0; top:0; bottom:0; width:45%; background:radial-gradient(ellipse at 80% 50%,rgba(99,102,241,0.2) 0%,transparent 60%); }
+  .mock-fv-inner { position:relative; z-index:1; max-width:560px; }
+  .mock-fv-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(99,102,241,0.2); border:1px solid rgba(99,102,241,0.4); color:#A5B4FC; font-size:10px; padding:4px 12px; border-radius:4px; margin-bottom:14px; }
+  .mock-fv-title { font-family:'Noto Serif JP',serif; font-size:clamp(18px,3.5vw,26px); color:white; line-height:1.6; margin-bottom:10px; }
+  .mock-fv-title span { color:#A5B4FC; }
+  .mock-fv-sub { font-size:12px; color:rgba(255,255,255,0.65); line-height:2; margin-bottom:20px; }
+  .mock-fv-btns { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .mock-fv-btn-demo { background:var(--indigo-light); color:white; padding:11px 22px; border-radius:6px; font-size:12px; font-weight:700; }
+  .mock-fv-btn-dl { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:white; padding:10px 18px; border-radius:6px; font-size:12px; }
+  .mock-fv-trust { display:flex; gap:16px; flex-wrap:wrap; }
+  .mock-fv-trust-item { font-size:10px; color:rgba(255,255,255,0.5); display:flex; align-items:center; gap:4px; }
+  .mock-fv-trust-item::before { content:'✓'; color:#6EE7B7; }
+
+  /* CV導線の説明 */
+  .mock-cv-bar { background:#F0F4FF; padding:10px 32px; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); display:flex; align-items:center; gap:8px; font-size:11px; color:var(--indigo); flex-wrap:wrap; }
+  .mock-cv-step { display:flex; align-items:center; gap:6px; }
+  .mock-cv-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .mock-cv-arrow { color:var(--text-light); font-size:12px; }
+
+  .mock-section-white { padding:32px; background:white; border-top:1px solid var(--border-light); }
+  .mock-section-pale { padding:32px; background:var(--indigo-pale); border-top:1px solid var(--border-light); }
+  .mock-section-dark { padding:32px; background:#0F172A; border-top:1px solid #1E293B; }
+
+  .mock-h2 { font-family:'Noto Serif JP',serif; font-size:18px; color:var(--text); margin-bottom:20px; }
+  .mock-h2-white { font-family:'Noto Serif JP',serif; font-size:18px; color:white; margin-bottom:20px; }
+
+  .mock-feature-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media(min-width:480px){ .mock-feature-grid { grid-template-columns:1fr 1fr; } }
+  @media(min-width:768px){ .mock-feature-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .mock-feature-card { background:white; border:1px solid var(--border); border-radius:8px; padding:20px; }
+  .mock-feature-icon { font-size:22px; margin-bottom:8px; }
+  .mock-feature-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .mock-feature-body { font-size:11px; color:var(--text-mid); line-height:1.9; }
+
+  .mock-social-proof { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+  .mock-stat { padding:20px 16px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); }
+  .mock-stat:last-child { border-right:none; }
+  .mock-stat-num { font-size:24px; font-weight:700; color:#A5B4FC; }
+  .mock-stat-label { font-size:10px; color:rgba(255,255,255,0.5); margin-top:4px; }
+
+  .mock-cta-section { background:linear-gradient(135deg,var(--indigo),var(--indigo-mid)); padding:32px; text-align:center; border-top:1px solid rgba(99,102,241,0.3); }
+  .mock-cta-title { font-family:'Noto Serif JP',serif; font-size:18px; color:white; margin-bottom:8px; }
+  .mock-cta-sub { font-size:12px; color:rgba(255,255,255,0.65); margin-bottom:18px; }
+  .mock-cta-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .mock-cta-btn-main { background:white; color:var(--indigo); padding:12px 24px; border-radius:6px; font-size:13px; font-weight:700; }
+  .mock-cta-btn-sub { border:1px solid rgba(255,255,255,0.4); color:white; padding:10px 20px; border-radius:6px; font-size:13px; }
+
+  /* IMPROVEMENT */
+  .improvement-section { background:white; border-top:1px solid var(--border-light); }
+  .improvement-flow { margin-top:40px; display:grid; grid-template-columns:1fr; gap:16px; }
+  @media(min-width:640px){ .improvement-flow { grid-template-columns:1fr 1fr; } }
+
+  .improvement-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:22px; }
+  .improvement-step { font-size:10px; letter-spacing:0.15em; color:var(--indigo-light); margin-bottom:8px; font-weight:700; }
+  .improvement-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:6px; }
+  .improvement-body { font-size:13px; color:var(--text-mid); line-height:2; }
+  .improvement-tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .improvement-tool { font-size:10px; background:var(--indigo-pale); color:var(--indigo); padding:3px 8px; border-radius:4px; }
+
+  /* ESTIMATE */
+  .estimate-section { background:var(--bg); border-top:1px solid var(--border-light); }
+  .estimate-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:40px; }
+  @media(min-width:640px){ .estimate-grid { grid-template-columns:1fr 1fr; gap:20px; } }
+
+  .price-card { border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+  .price-card.highlight { border-color:var(--indigo); }
+  .price-header { padding:22px 24px; }
+  .price-header.production { background:linear-gradient(135deg,#1E1B4B,#312E81); }
+  .price-header.operation { background:linear-gradient(135deg,var(--indigo),var(--indigo-mid)); }
+  .price-badge { display:inline-block; font-size:10px; padding:3px 10px; border-radius:10px; margin-bottom:8px; font-weight:700; background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9); }
+  .price-name { font-size:15px; font-weight:700; color:white; margin-bottom:4px; }
+  .price-amount { font-size:26px; font-weight:700; color:white; }
+  .price-amount span { font-size:13px; font-weight:400; opacity:0.75; }
+  .price-note-h { font-size:11px; color:rgba(255,255,255,0.6); margin-top:4px; }
+  .price-body { padding:20px 24px; background:white; }
+  .price-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border-light); font-size:13px; }
+  .price-row:last-child { border-bottom:none; }
+  .price-row-label { color:var(--text-mid); }
+  .price-row-val { color:var(--text); font-weight:500; }
+
+  /* RECORD */
+  .record-section { background:white; border-top:1px solid var(--border-light); }
+  .record-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:40px; }
+  @media(min-width:640px){ .record-grid { grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .record-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .record-card { border:1px solid var(--border-light); border-radius:8px; overflow:hidden; text-decoration:none; color:inherit; display:block; background:var(--bg); transition:transform 0.2s; }
+  .record-card:hover { transform:translateY(-4px); box-shadow:0 10px 32px rgba(15,23,42,0.08); }
+  .record-thumb { height:110px; display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .record-info { padding:16px; }
+  .record-tag { display:inline-block; font-size:10px; background:var(--indigo-pale); color:var(--indigo); padding:2px 8px; border-radius:4px; margin-bottom:6px; }
+  .record-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .record-desc { font-size:12px; color:var(--text-mid); line-height:1.7; margin-bottom:6px; }
+  .record-url { font-size:10px; color:var(--indigo-light); word-break:break-all; }
+
+  .cta-section { background:linear-gradient(135deg,#1E1B4B 0%,#312E81 100%); padding:72px 20px; text-align:center; }
+  .cta-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,4vw,30px); color:white; font-weight:500; line-height:1.7; margin-bottom:14px; }
+  .cta-title em { font-style:normal; color:#A5B4FC; }
+  .cta-desc { font-size:14px; color:rgba(255,255,255,0.6); line-height:2; max-width:480px; margin:0 auto 32px; }
+  .cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:var(--indigo-light); color:white; padding:14px 32px; border-radius:6px; font-size:14px; font-weight:700; text-decoration:none; box-shadow:0 4px 20px rgba(99,102,241,0.4); }
+  .btn-outline { border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.7); padding:12px 28px; border-radius:6px; font-size:14px; text-decoration:none; }
+
+  footer { background:#080C1A; padding:24px 20px; text-align:center; }
+  footer p { font-size:11px; color:rgba(255,255,255,0.2); line-height:2; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+  .hero-inner > * { animation:fadeUp 0.7s ease both; }
+  .hero-inner > *:nth-child(1){ animation-delay:0.05s; }
+  .hero-inner > *:nth-child(2){ animation-delay:0.18s; }
+  .hero-inner > *:nth-child(3){ animation-delay:0.32s; }
+  .hero-inner > *:nth-child(4){ animation-delay:0.46s; }
+  .hero-inner > *:nth-child(5){ animation-delay:0.60s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">K</div>
+    <span class="nav-text">BtoB SaaS LP制作・運用改善提案</span>
+  </div>
+  <div class="nav-badge">takahash2様専用</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">KAIROS 制作提案書 ── takahash2様向け</div>
+    <h1 class="hero-title">
+      法人向け生成AIチャットツールの<br>
+      <em>「問い合わせが取れるLP」</em>を、<br>
+      制作から運用改善まで。
+    </h1>
+    <p class="hero-sub">BtoB SaaS LP特有の設計ノウハウ——CV導線の検討フェーズ別設計・導入実績による信頼構築・AI領域の不安解消——を組み合わせ、公開後も数値を見ながら改善を回し続けるパートナーとしてご提案します。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">BtoB SaaS LP制作</span>
+      <span class="hero-tag">CV導線設計</span>
+      <span class="hero-tag">GA4・ヒートマップ分析</span>
+      <span class="hero-tag">A/Bテスト実装</span>
+      <span class="hero-tag">運用改善パートナー</span>
+    </div>
+    <a href="#knowhow" class="hero-cta">設計ノウハウと実績を見る →</a>
+  </div>
+</div>
+
+<!-- KNOWHOW -->
+<section class="knowhow-section" id="knowhow">
+  <div class="container">
+    <div class="sec-label">BtoB SaaS LPのノウハウ</div>
+    <h2 class="sec-title">問い合わせを最大化するための<em>3つの重要ポイント</em></h2>
+    <p class="sec-desc">法人向けSaaSのLPはBtoCとは設計ノウハウが大きく異なります。今回のサービスで特に重要と考えるポイントをお答えします。</p>
+    <div class="knowhow-grid">
+      <div class="knowhow-card">
+        <div class="knowhow-num">POINT 01</div>
+        <div class="knowhow-title">「誰向け・何を解決するか」をFVで即伝達</div>
+        <div class="knowhow-body">BtoB SaaSは比較検討段階で流入するケースが多く、決裁者は離脱判断が早い。「どんな課題を・どう解決するか」を数秒で理解できる構成が最重要です。</div>
+        <div class="knowhow-example">→ FVに「ターゲット業種・課題・解決策」を3行で明示<br>→ キャッチコピーは「機能説明」より「成果」で表現</div>
+      </div>
+      <div class="knowhow-card">
+        <div class="knowhow-num">POINT 02</div>
+        <div class="knowhow-title">CV導線を検討フェーズ別に複線化</div>
+        <div class="knowhow-body">「資料DL」「デモ申込」「問い合わせ」を単純並列配置するとCVが分散しやすい。ユーザーの検討フェーズに応じてCTAの優先順位・配置タイミングを設計します。</div>
+        <div class="knowhow-example">情報収集層 → 資料DL（ハードル低）<br>比較検討層 → デモ申込（具体的）<br>導入相談層 → 問い合わせ（クロージング）</div>
+      </div>
+      <div class="knowhow-card">
+        <div class="knowhow-num">POINT 03</div>
+        <div class="knowhow-title">生成AI領域の「信頼・安心」を早期に提示</div>
+        <div class="knowhow-body">特に生成AI領域は不安を持たれやすい。導入実績・セキュリティ・料金体系・運営体制などの透明性がCV率に直結します。BtoCとは異なる「安心材料」の見せ方が必要です。</div>
+        <div class="knowhow-example">→ 導入実績・導入企業名を早い段階で提示<br>→ セキュリティ・料金の透明性をFV近くに配置</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK -->
+<section class="mock-section" id="mock">
+  <div class="container">
+    <div class="sec-label">制作イメージ</div>
+    <h2 class="sec-title">LPモックアップ</h2>
+    <p class="sec-desc">knowleful.aiのようなクリーン・先進的・信頼感のあるトーンでご提案します。</p>
+    <div class="mock-browser">
+      <div class="browser-bar">
+        <div class="b-dot" style="background:#FF5F57;"></div>
+        <div class="b-dot" style="background:#FEBC2E;"></div>
+        <div class="b-dot" style="background:#28C840;"></div>
+        <div class="b-url">○○-ai.co.jp</div>
+      </div>
+      <div class="mock-nav">
+        <div class="mock-logo">
+          <div class="mock-logo-mark">AI</div>
+          <div class="mock-logo-name">○○ AI Chat</div>
+        </div>
+        <span class="mock-nav-link">機能</span>
+        <span class="mock-nav-link">導入実績</span>
+        <span class="mock-nav-link">料金</span>
+        <span class="mock-nav-link">セキュリティ</span>
+        <div class="mock-nav-demo">デモを申し込む</div>
+      </div>
+      <div class="mock-fv">
+        <div class="mock-fv-inner">
+          <div class="mock-fv-badge">✦ 法人向け生成AIチャットツール</div>
+          <div class="mock-fv-title">
+            社内の問い合わせ対応を、<br>
+            <span>AIが自動化します。</span>
+          </div>
+          <div class="mock-fv-sub">IT・DX・生成AI導入を検討する法人向けに、カスタマイズ可能なAIチャットツールを提供。導入から運用まで専任サポートで対応します。</div>
+          <div class="mock-fv-btns">
+            <div class="mock-fv-btn-demo">🗓 デモを申し込む</div>
+            <div class="mock-fv-btn-dl">📄 資料ダウンロード</div>
+          </div>
+          <div class="mock-fv-trust">
+            <span class="mock-fv-trust-item">無料デモ実施中</span>
+            <span class="mock-fv-trust-item">導入実績 ○○社以上</span>
+            <span class="mock-fv-trust-item">ISO27001取得</span>
+          </div>
+        </div>
+      </div>
+      <!-- CV導線説明バー -->
+      <div class="mock-cv-bar">
+        <span style="font-weight:700;">CV導線設計：</span>
+        <div class="mock-cv-step"><div class="mock-cv-dot" style="background:#6EE7B7;"></div>情報収集層 → 資料DL</div>
+        <span class="mock-cv-arrow">→</span>
+        <div class="mock-cv-step"><div class="mock-cv-dot" style="background:#A5B4FC;"></div>比較検討層 → デモ申込</div>
+        <span class="mock-cv-arrow">→</span>
+        <div class="mock-cv-step"><div class="mock-cv-dot" style="background:#FCA5A5;"></div>導入相談層 → 問い合わせ</div>
+      </div>
+      <!-- 機能 -->
+      <div class="mock-section-white">
+        <div class="mock-h2">主な機能</div>
+        <div class="mock-feature-grid">
+          <div class="mock-feature-card">
+            <div class="mock-feature-icon">🤖</div>
+            <div class="mock-feature-title">AIチャット自動応答</div>
+            <div class="mock-feature-body">よくある問い合わせをAIが24時間自動対応。対応工数を大幅削減。</div>
+          </div>
+          <div class="mock-feature-card">
+            <div class="mock-feature-icon">🔧</div>
+            <div class="mock-feature-title">カスタマイズ対応</div>
+            <div class="mock-feature-body">業種・業務フローに合わせてAIの回答パターンをカスタマイズ可能。</div>
+          </div>
+          <div class="mock-feature-card">
+            <div class="mock-feature-icon">📊</div>
+            <div class="mock-feature-title">分析・レポート</div>
+            <div class="mock-feature-body">問い合わせ傾向・対応率・満足度をダッシュボードでリアルタイム確認。</div>
+          </div>
+        </div>
+      </div>
+      <!-- 社会的証明 -->
+      <div class="mock-section-dark">
+        <div class="mock-social-proof">
+          <div class="mock-stat"><div class="mock-stat-num">○○社+</div><div class="mock-stat-label">導入実績</div></div>
+          <div class="mock-stat"><div class="mock-stat-num">○○%</div><div class="mock-stat-label">問い合わせ対応削減率</div></div>
+          <div class="mock-stat"><div class="mock-stat-num">○日</div><div class="mock-stat-label">平均導入期間</div></div>
+        </div>
+      </div>
+      <!-- CTA -->
+      <div class="mock-cta-section">
+        <div class="mock-cta-title">まずは無料デモで体験してみてください</div>
+        <div class="mock-cta-sub">導入事例・料金・セキュリティ体制についても詳しくご説明します</div>
+        <div class="mock-cta-btns">
+          <div class="mock-cta-btn-main">🗓 デモを申し込む（無料）</div>
+          <div class="mock-cta-btn-sub">📄 資料ダウンロード</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPROVEMENT -->
+<section class="improvement-section">
+  <div class="container">
+    <div class="sec-label">公開後の運用改善</div>
+    <h2 class="sec-title">単発制作で終わらない<em>改善サイクル</em></h2>
+    <p class="sec-desc">公開後はGA4・ヒートマップ等でFV離脱率・CTAクリック率・フォーム到達率・CV完了率を確認し、改善提案を行います。</p>
+    <div class="improvement-flow">
+      <div class="improvement-card">
+        <div class="improvement-step">STEP 01 — 月次</div>
+        <div class="improvement-title">数値分析・レポーティング</div>
+        <div class="improvement-body">GA4・ヒートマップでFV離脱率・CTA クリック率・フォーム到達率・CV完了率を計測。どこで離脱しているかを特定します。</div>
+        <div class="improvement-tools">
+          <span class="improvement-tool">GA4</span>
+          <span class="improvement-tool">Hotjar</span>
+          <span class="improvement-tool">Search Console</span>
+        </div>
+      </div>
+      <div class="improvement-card">
+        <div class="improvement-step">STEP 02 — 月次</div>
+        <div class="improvement-title">改善提案・優先度整理</div>
+        <div class="improvement-body">「どこで離脱しているか」「どのCTAが機能しているか」を分析し、改善施策の優先度をご提案します。CTA文言変更・導入実績配置・料金訴求順の調整など。</div>
+        <div class="improvement-tools">
+          <span class="improvement-tool">改善提案書</span>
+          <span class="improvement-tool">優先度スコアリング</span>
+        </div>
+      </div>
+      <div class="improvement-card">
+        <div class="improvement-step">STEP 03 — 随時</div>
+        <div class="improvement-title">A/Bテスト実装</div>
+        <div class="improvement-body">FVキャッチコピー・CTAボタン文言・導入事例の配置など、A/Bテストを実施して効果を検証。勝ちパターンを積み上げていきます。</div>
+        <div class="improvement-tools">
+          <span class="improvement-tool">A/Bテスト設計</span>
+          <span class="improvement-tool">実装・計測</span>
+          <span class="improvement-tool">効果検証</span>
+        </div>
+      </div>
+      <div class="improvement-card">
+        <div class="improvement-step">STEP 04 — 継続</div>
+        <div class="improvement-title">継続的な改善実装</div>
+        <div class="improvement-body">単純なデザイン修正ではなく「どこで離脱しているか」「どのCTAが機能しているか」を見ながら、改善提案→実装→検証のサイクルを継続します。</div>
+        <div class="improvement-tools">
+          <span class="improvement-tool">月次継続契約</span>
+          <span class="improvement-tool">スポット対応可</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="estimate-section">
+  <div class="container">
+    <div class="sec-label">お見積もり</div>
+    <h2 class="sec-title">制作費と運用費の<em>内訳</em></h2>
+    <div class="estimate-grid">
+      <div class="price-card highlight">
+        <div class="price-header production">
+          <div class="price-badge">LP制作</div>
+          <div class="price-name">参考LP同等規模の制作</div>
+          <div class="price-amount">200,000〜250,000円<span>（税込）</span></div>
+          <div class="price-note-h">工程別内訳</div>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><div class="price-row-label">要件定義・構成設計</div><div class="price-row-val">30,000円</div></div>
+          <div class="price-row"><div class="price-row-label">ライティング補助</div><div class="price-row-val">20,000円</div></div>
+          <div class="price-row"><div class="price-row-label">デザイン制作</div><div class="price-row-val">80,000〜100,000円</div></div>
+          <div class="price-row"><div class="price-row-label">コーディング・フォーム実装</div><div class="price-row-val">70,000〜100,000円</div></div>
+          <div class="price-row"><div class="price-row-label">公開対応</div><div class="price-row-val">含む</div></div>
+          <div class="price-row"><div class="price-row-label">修正対応</div><div class="price-row-val">3回まで含む</div></div>
+          <div class="price-row"><div class="price-row-label">制作期間</div><div class="price-row-val">約3〜4週間</div></div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-header operation">
+          <div class="price-badge">⭐ 公開後の運用改善</div>
+          <div class="price-name">月次運用改善パートナー</div>
+          <div class="price-amount">30,000〜50,000円<span>/月</span></div>
+          <div class="price-note-h">制作の成果を見てから継続判断</div>
+        </div>
+        <div class="price-body">
+          <div class="price-row"><div class="price-row-label">月次分析・レポーティング</div><div class="price-row-val">含む</div></div>
+          <div class="price-row"><div class="price-row-label">改善提案書</div><div class="price-row-val">含む</div></div>
+          <div class="price-row"><div class="price-row-label">軽微な改善実装</div><div class="price-row-val">含む</div></div>
+          <div class="price-row"><div class="price-row-label">A/Bテスト実装</div><div class="price-row-val">都度お見積もり</div></div>
+          <div class="price-row"><div class="price-row-label">大幅な構成変更</div><div class="price-row-val">別途ご相談</div></div>
+          <div class="price-row"><div class="price-row-label">推奨契約期間</div><div class="price-row-val">3ヶ月〜</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;background:var(--indigo-pale);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:18px;font-size:13px;color:var(--text-mid);line-height:2;">
+      💡 <strong style="color:var(--indigo);">段階発注について：</strong>まずLP制作を正式発注いただき、公開後の成果を見たうえで運用改善の継続契約を判断するという進め方に対応します。ご提案の通り「制作 → 公開 → 成果確認 → 継続契約」で進めましょう。
+    </div>
+  </div>
+</section>
+
+<!-- RECORD -->
+<section class="record-section">
+  <div class="container">
+    <div class="sec-label">実績</div>
+    <h2 class="sec-title">BtoB・SaaS系の制作実績</h2>
+    <div class="record-grid">
+      <a href="https://www.ai-skill-exchange.com" target="_blank" class="record-card">
+        <div class="record-thumb" style="background:linear-gradient(135deg,#EEF2FF,#C7D2FE);">🤖</div>
+        <div class="record-info">
+          <div class="record-tag">BtoB SaaS・AI系</div>
+          <div class="record-title">ai-skill-exchange.com</div>
+          <div class="record-desc">法人向けAI・スキルマッチングサービス。企画・構成設計・デザイン・コーディング・公開対応まで一括担当。CV導線・フォーム最適化を含むLP設計を実施。</div>
+          <div class="record-url">www.ai-skill-exchange.com</div>
+        </div>
+      </a>
+      <a href="https://principal-booking-886q.vercel.app" target="_blank" class="record-card">
+        <div class="record-thumb" style="background:linear-gradient(135deg,#F0F4FF,#C7D2FE);">📅</div>
+        <div class="record-info">
+          <div class="record-tag">Webアプリ開発</div>
+          <div class="record-title">予約管理Webアプリ</div>
+          <div class="record-desc">Next.js+Supabase構成の予約管理システム。会員管理・管理画面・データ管理系の実装実績。</div>
+          <div class="record-url">principal-booking-886q.vercel.app</div>
+        </div>
+      </a>
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="record-card">
+        <div class="record-thumb" style="background:linear-gradient(135deg,#F8FAFC,#E2E8F0);">🏢</div>
+        <div class="record-info">
+          <div class="record-tag">LP・コーポレート</div>
+          <div class="record-title">制作実績一覧</div>
+          <div class="record-desc">LP・コーポレートサイト・サービスページの制作実績。各種業種・用途の実績をご確認いただけます。</div>
+          <div class="record-url">kairos-epsilon.github.io/kairos-portfolio/</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">
+    LP制作から運用改善まで、<br>
+    <em>長期パートナーとしてご一緒します。</em>
+  </h2>
+  <p class="cta-desc">まずはLP制作から丁寧に進め、公開後の成果を見ながら継続改善まで長くご一緒できればと思っております。</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-primary">Kairosに相談する</a>
+    <a href="https://www.ai-skill-exchange.com" target="_blank" class="btn-outline">BtoB SaaS実績を見る</a>
+  </div>
+</section>
+
+<footer>
+  <p>Kairos ／ Webディレクター：渋谷俊久<br>この提案書はtakahash2様専用の制作提案書です</p>
+</footer>
+
+</body>
+</html>
